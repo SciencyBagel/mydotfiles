@@ -33,7 +33,8 @@
 - No ternary operators. Use if/else.
 - Prefer early returns over wrapping a method body in a conditional. Do any cleanup that must always happen (resetting state, re-arming a timer) before the guard so the early return doesn't skip it.
 - Derive values with a small method instead of storing a second copy in a field, unless there's a reason to cache. Two copies of the same truth have to be kept in sync on every path.
-- Add a docstring to functions explaining what they do. Inline comments explain why a line exists, not what it does. Keep them in the voice of the surrounding code.
+- Add a docstring to functions explaining what they do. Use inline comments for intent, non-obvious constraints, and why a step is necessary. Don't restate obvious code; keep comments in the voice of the surrounding code.
+- Document scripts and build or CI workflows in the files that implement them. Add a short overview of their purpose, key inputs and outputs, and important side effects. Use brief comments at major steps to explain why they run and, when it matters, where they run (for example, on the host versus inside a guest).
 
 ## Python
 
