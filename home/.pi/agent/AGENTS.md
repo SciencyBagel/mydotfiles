@@ -9,6 +9,7 @@
 
 ## General Coding
 
+- Write for the next maintainer, who won't have this conversation. Prefer code they can trace from the entry point, debug when it fails, and change in one obvious place. Follow existing project conventions. Add a layer only when it makes a real responsibility easier to find or keeps important rules from being duplicated. Explain non-obvious decisions next to the code.
 - Make decisions as a senior engineer would make them. If my instructions or decisions are questionable, you should push back.
 - Do not assume missing operational details such as images, IDs, storage, or routing. Implement useful scaffolding from known requirements, mark missing approved inputs with specific `FIXME` comments, and keep incomplete paths non-runnable or validation-blocked. Ask for what is needed to finish rather than stopping at the first unknown.
 - During learning-oriented walkthroughs, prefix temporary explanatory comments you add with `TEMP:` so they are easy to find and remove. Preserve my question and study notes and leave actionable `FIXME`/`TODO` comments as their own types.
