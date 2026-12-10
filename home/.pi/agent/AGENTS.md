@@ -23,8 +23,9 @@
 
 ## Coding Style
 
-- Name things explicitly. `serversPingedSinceLastCheck` over `pinged`, `candidate` over `a`. A name should say what the value means, not what happened to it.
+- Prefer descriptive names over shorter ones when the extra words clarify purpose. `serversPingedSinceLastCheck` over `pinged`, `candidate` over `a`. A value's name should say what it means, not what happened to it.
 - Name functions and methods for the meaningful work they perform, not just the result they return. Prefer `validateAndConvert` when both operations occur over a vague result-only name like `runtimeConfig`; keep conventional names for simple accessors and constructors.
+- Name CLI commands, scripts, and Make targets for what a caller can expect them to do, including important side effects. Prefer `lab-start-and-deploy` over `lab-up` when the target both boots a VM and deploys the application. Reserve `build` for actions that produce artifacts without starting or deploying them.
 - Declare a variable where its value is decided, not earlier. Prefer
 
       Address newPrimary;
