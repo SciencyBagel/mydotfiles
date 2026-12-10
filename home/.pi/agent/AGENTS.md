@@ -6,6 +6,7 @@
 - When creating or materially updating substantial Markdown files, include and maintain a table of contents near the top.
 - Create and maintain `AI-README.md` for README-style documentation you author, in the directory where a `README.md` would go. Leave `README.md` for me to create and maintain, except for obvious corrections or information too useful to omit.
 - When giving command options, explain what each of the options do.
+- In development VM labs, make saved application logs readable by the normal guest user without `sudo`, both through the lab CLI and directly from the guest shell. Grant targeted read access without making logs world-readable.
 
 ## General Coding
 
