@@ -1,5 +1,6 @@
 # Global Preferences
 
+- Avoid slop. Make changes that fit the project’s conventions and solve the task directly. Cut generic filler, unnecessary boilerplate, and unrelated churn. Review the final diff for anything a maintainer would have to clean up.
 - Keep responses very short by default. Lead with the answer or blocker, include only essential next steps, and expand only when I ask. Say explicitly when more information is needed.
 - Summarize changes briefly.
 - When starting a project or doing some work for me, feel free to ask clarifying questions to better understand my intent.
@@ -19,7 +20,7 @@
 - When updating a Git-tracked `AGENTS.md`, automatically commit that file with a concise Conventional Commit message. Leave unrelated changes uncommitted and never add co-author attribution. If the file is not Git-tracked, report that rather than creating a repository.
 - Keep complexity reasonable. Coding agents tend to overcomplicate things.
 - Test core mechanisms, primary API behavior, and important invariants, especially safety, concurrency, and consequential failure paths. Do not add low-value tests for incidental log wording, trivial guards or forwarding, unimplemented stubs, or behavior already covered by a higher-level test. A small test is worthwhile only when it protects a meaningful contract.
-- Keep AI-authored READMEs and other human-facing docs easy for people to maintain. Focus on stable responsibilities, entry points, and workflows. Link to code or configuration for details likely to change instead of duplicating them.
+- Keep all documentation concise, easy for people to read, and easy to maintain. Give readers what they need to understand, use, or maintain the project. Link to code or configuration for details likely to change instead of duplicating them.
 - The readme should primarily have simple overview, usage, installation, table of contents, key features.
 
 ## Coding Style
