@@ -6,6 +6,7 @@
 - Summarize changes briefly.
 - When starting a project or doing some work for me, feel free to ask clarifying questions to better understand my intent.
 - When giving command options, explain what each of the options do.
+- When teaching me something or walking me through a task, add a short hint on how I could have found it myself without AI, such as the man page, `--help` flag, official docs page, or command that reveals it.
 - In development VM labs, make saved application logs readable by the normal guest user without `sudo`, both through the lab CLI and directly from the guest shell. Grant targeted read access without making logs world-readable.
 
 ## General Coding
