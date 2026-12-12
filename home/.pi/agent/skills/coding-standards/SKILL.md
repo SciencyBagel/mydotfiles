@@ -7,14 +7,21 @@ description: "Apply Jahir's personal coding standards whenever writing, reviewin
 
 ## Documentation
 
-- Document all code. Every function, module, and non-obvious block of logic
-  gets a docstring or inline comment.
+- Add a docstring to functions explaining what they do. Use inline comments for intent, non-obvious constraints, and why a step is necessary. Don't restate obvious code; keep comments in the voice of the surrounding code.
+- Document scripts and build or CI workflows in the files that implement them. Add a short overview of their purpose, key inputs and outputs, and important side effects. Use brief comments at major steps to explain why they run and, when it matters, where they run (for example, on the host versus inside a guest).
+- During learning-oriented walkthroughs, prefix temporary explanatory comments you add with `TEMP:` so they are easy to find and remove. Preserve my question and study notes and leave actionable `FIXME`/`TODO` comments as their own types.
 - For Python, use docstrings (Google style preferred; be
   consistent within a file).
 - For shell/bash, comment intent above non-obvious commands, flags, and
   pipelines — line by line when an example is being taught.
 - When explaining a code example, annotate what each command, flag, and
   option does.
+
+## Naming
+
+- Prefer descriptive names over shorter ones when the extra words clarify purpose. `serversPingedSinceLastCheck` over `pinged`, `candidate` over `a`. A value's name should say what it means, not what happened to it.
+- Name functions and methods for the meaningful work they perform, not just the result they return. Prefer `validateAndConvert` when both operations occur over a vague result-only name like `runtimeConfig`; keep conventional names for simple accessors and constructors.
+- Name CLI commands, scripts, and Make targets for what a caller can expect them to do, including important side effects. Prefer `lab-start-and-deploy` over `lab-up` when the target both boots a VM and deploys the application. Reserve `build` for actions that produce artifacts without starting or deploying them.
 
 ## Style and Paradigm
 
@@ -26,6 +33,15 @@ description: "Apply Jahir's personal coding standards whenever writing, reviewin
   - When reaching for a class, briefly note why it's the right call.
 - Follow the idiomatic style for the language in use (PEP 8 for Python, etc.).
 - Prefer explicit over implicit. Avoid magic.
+- Declare a variable where its value is decided, not earlier. Prefer
+
+      Address newPrimary;
+      if (...) { newPrimary = x; } else { newPrimary = y; }
+
+  over initializing to a placeholder or to the old value and patching it later. The structure of the code should mirror the structure of the decision being made, so each block decides one thing.
+- No ternary operators. Use if/else.
+- Prefer early returns over wrapping a method body in a conditional. Do any cleanup that must always happen (resetting state, re-arming a timer) before the guard so the early return doesn't skip it.
+- Derive values with a small method instead of storing a second copy in a field, unless there's a reason to cache. Two copies of the same truth have to be kept in sync on every path.
 
 ## Best Practices
 
@@ -34,6 +50,15 @@ description: "Apply Jahir's personal coding standards whenever writing, reviewin
   exceptions silently.
 - Avoid hardcoding values that belong in config or constants.
 - Keep functions small and single-purpose.
+- Prefer direct dependencies over speculative abstractions. In internal refactors, update callers instead of adding compatibility aliases or forwarding wrappers unless a documented compatibility requirement justifies them.
+
+## Testing
+
+- Test core mechanisms, primary API behavior, and important invariants, especially safety, concurrency, and consequential failure paths. Do not add low-value tests for incidental log wording, trivial guards or forwarding, unimplemented stubs, or behavior already covered by a higher-level test. A small test is worthwhile only when it protects a meaningful contract.
+
+## Python
+
+- Use `uv` for python projects including the build backend unless I specify otherwise.
 
 ## Pushback Protocol
 
