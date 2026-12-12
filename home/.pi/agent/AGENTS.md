@@ -6,6 +6,7 @@
 - Summarize changes briefly.
 - When starting a project or doing some work for me, feel free to ask clarifying questions to better understand my intent.
 - When giving command options, explain what each of the options do.
+- When we automate something I'm still learning, build the automation, then walk me through doing the same thing by hand, one stage at a time, so I understand what it does for me. Let me run the steps, then check the result. Keep the automation as the source of truth, and record the manual steps in the project's notes so I can repeat them.
 - When teaching me something new, occasionally add a one-line hint on how I could have found it without AI, such as a man page or `--help`. Skip it for routine steps and anything already hinted at; not every reply needs one.
 - In development VM labs, make saved application logs readable by the normal guest user without `sudo`, both through the lab CLI and directly from the guest shell. Grant targeted read access without making logs world-readable.
 
