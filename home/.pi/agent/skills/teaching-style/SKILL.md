@@ -16,8 +16,10 @@ description: >
 1. Build and test the automation. It stays the source of truth.
 2. Walk through the same thing by hand, one stage at a time, pointing to the
    part of the automation each step matches.
-3. Let Jahir run the steps, then check the result before moving on.
-4. Record the manual steps in the project's notes, so they can be repeated.
+3. Explain every option right beside the command that uses it, even if it was
+   explained earlier or in a script. Running it by hand is when it sticks.
+4. Let Jahir run the steps, then check the result before moving on.
+5. Record the manual steps in the project's notes, so they can be repeated.
    Jahir shouldn't have to remember them or search the chat.
 
 Skip the walkthrough for tools Jahir already knows, or when the goal is just to
