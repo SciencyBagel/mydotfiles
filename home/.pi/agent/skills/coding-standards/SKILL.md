@@ -9,7 +9,7 @@ description: "Apply Jahir's personal coding standards whenever writing, reviewin
 
 - Add a docstring to functions explaining what they do. Use inline comments for intent, non-obvious constraints, and why a step is necessary. Don't restate obvious code; keep comments in the voice of the surrounding code.
 - Document scripts and build or CI workflows in the files that implement them. Add a short overview of their purpose, key inputs and outputs, and important side effects. Use brief comments at major steps to explain why they run and, when it matters, where they run (for example, on the host versus inside a guest).
-- During learning-oriented walkthroughs, prefix temporary explanatory comments you add with `TEMP:` so they are easy to find and remove. Preserve my question and study notes and leave actionable `FIXME`/`TODO` comments as their own types.
+- During learning-oriented walkthroughs, prefix temporary explanatory comments you add with `TEMP:` so they are easy to find and remove. Group them into one block above each section, with a single `TEMP:` at the start and a blank line after it, rather than marking every line or scattering them between lines of code. Preserve my question and study notes and leave actionable `FIXME`/`TODO` comments as their own types.
 - For Python, use docstrings (Google style preferred; be
   consistent within a file).
 - For shell/bash, comment intent above non-obvious commands, flags, and
