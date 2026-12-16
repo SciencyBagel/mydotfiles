@@ -54,7 +54,8 @@ description: "Apply Jahir's personal coding standards whenever writing, reviewin
 
 ## Testing
 
-- Test core mechanisms, primary API behavior, and important invariants, especially safety, concurrency, and consequential failure paths. Do not add low-value tests for incidental log wording, trivial guards or forwarding, unimplemented stubs, or behavior already covered by a higher-level test. A small test is worthwhile only when it protects a meaningful contract.
+- Run existing checks by default. Add a test only when it protects a core invariant of the main application, such as data integrity, concurrency correctness, or safe recovery after a consequential failure. Prefer one focused check through the application behavior that exposes the invariant.
+- Unless explicitly requested, skip new tests for helper tools, incidental log wording, trivial forwarding, stubs, and behavior already covered by a higher-level test.
 
 ## Python
 
