@@ -32,6 +32,10 @@ description: "Apply Jahir's personal coding standards whenever writing, reviewin
     model, a Textual widget).
   - When reaching for a class, briefly note why it's the right call.
 - Follow the idiomatic style for the language in use (PEP 8 for Python, etc.).
+  Use blank lines between distinct steps within a function, and keep related
+  statements together. Wrap long calls and expressions across lines so their
+  structure is easy to scan. Don't extract helpers just to make a function look
+  shorter.
 - Prefer explicit over implicit. Avoid magic.
 - Declare a variable where its value is decided, not earlier. Prefer
 
