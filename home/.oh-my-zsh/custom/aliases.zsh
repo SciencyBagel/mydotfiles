@@ -20,6 +20,7 @@ alias tm='tmux'
 
 alias cd-zsh='cd $ZSH/custom/'
 alias cd-nvim='cd $HOME/.config/nvim'
+alias cd-workshop='cd $HOME/Workshop'
 
 # paginate command help like `command --help | bath`
 alias bath='bat -l help -p'
