@@ -5,6 +5,7 @@ configs for Zsh, Git, Neovim, tmux, Yazi, and coding agents.
 
 - [Setup](#setup)
 - [Agent settings](#agent-settings)
+- [Parked bookmarks](#parked-bookmarks)
 - [Managing dotfiles](#managing-dotfiles)
 
 ## Setup
@@ -46,6 +47,28 @@ In either agent, `/autocommit` and `/post-task-review` toggle the setting when
 used without arguments. Add `on`, `off`, or `status` to set or inspect it.
 Both agents edit the same local settings. Linking the skills does not install
 Pi's automatic commit or review instructions in Claude Code.
+
+## Parked bookmarks
+
+Link the [Pi extension](home/.pi/agent/extensions/park.ts) and run `/reload`.
+`mkdir -p` creates the extension directory if needed; `ln -s` links the tracked
+file.
+
+```sh
+mkdir -p ~/.pi/agent/extensions
+ln -s ~/mydotfiles/home/.pi/agent/extensions/park.ts ~/.pi/agent/extensions/park.ts
+```
+
+- `/park <idea>` saves the text with its originating session and directory.
+- `/park` opens bookmarks from all sessions. **Discuss** drafts a prompt for
+  you to review before sending; **Resolve** keeps the item in history; **Drop**
+  deletes it after confirmation.
+- `/park --history` opens resolved bookmarks.
+
+Bookmarks stay out of Git, in `$XDG_DATA_HOME/pi/park/` (default:
+`~/.local/share/pi/park/`). Saving and browsing don't call the model. Use the
+separate `note` skill (`/skill:note` in Pi) for answers and explanations you
+want to keep in `~/Notes/ai/`.
 
 ## Managing dotfiles
 

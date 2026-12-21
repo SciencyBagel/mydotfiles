@@ -33,5 +33,5 @@ with only the next step and that it's saved.
    them and ask which.
 2. Check whether things changed in the meantime, using read-only commands.
 3. Reply in a few lines: the goal, where we stopped, anything that changed, and
-   the next step. Mention parked items by count only.
+   the next step.
 4. Wait for Jahir to say go before starting work.
