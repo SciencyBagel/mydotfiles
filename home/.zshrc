@@ -14,7 +14,13 @@ export PATH="$HOME/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-export PATH="$PATH:$(go env GOPATH)/bin"
+# Go installs binaries in the first GOPATH entry by default.
+if command -v go >/dev/null && _go_path="$(go env GOPATH 2>/dev/null)"; then
+  _go_path="${_go_path%%:*}"
+  [[ -n "$_go_path" ]] && export PATH="$PATH:$_go_path/bin"
+fi
+unset _go_path
+
 export PATH="$PATH:$HOME/.local/share/npm-packages/bin:$HOME/.npm-global/bin"
 
 # Oh My Zsh initializes completion, so add personal completion directories first.
