@@ -27,7 +27,7 @@ fpath+=("$HOME/.zfunc")
 # Oh My Zsh loads plugins, then top-level custom/*.zsh files and the theme.
 ZSH_THEME="bira"
 zstyle ':omz:update' mode disabled
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting fast-syntax-highlighting vi-mode)
+plugins=(git zsh-autosuggestions fast-syntax-highlighting vi-mode)
 source "$ZSH/oh-my-zsh.sh"
 # =========================================================================
 
