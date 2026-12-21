@@ -45,5 +45,5 @@ Put machine-specific Zsh settings in
 if they need to load before Oh My Zsh.
 
 Commit Neovim edits in its own repo, then commit the updated submodule pointer
-here. Despite its name, [`scripts/update-plugins.sh`](scripts/update-plugins.sh)
-updates all submodules, including Neovim; review the changes before committing.
+here. [`scripts/update-plugins.sh`](scripts/update-plugins.sh) updates only the
+Zsh plugin submodules; review their changes before committing.
