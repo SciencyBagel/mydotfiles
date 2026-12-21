@@ -4,6 +4,7 @@ Personal dotfiles for macOS and Linux. [`home/`](home/) mirrors `$HOME` and hold
 configs for Zsh, Git, Neovim, tmux, Yazi, and coding agents.
 
 - [Setup](#setup)
+- [Agent settings](#agent-settings)
 - [Managing dotfiles](#managing-dotfiles)
 
 ## Setup
@@ -27,6 +28,24 @@ ln -s ~/mydotfiles/home/.gitignore_global ~/.gitignore_global
 
 `.zshrc` uses the repo's Oh My Zsh custom directory directly. If you link the
 shared `.gitconfig`, keep your `[user]` name and email in `~/.gitconfig_local`.
+
+## Agent settings
+
+Link the Pi extension and the two Claude Code skills you want to use. `mkdir -p`
+creates missing parent directories; `ln -s` creates a symbolic link.
+
+```sh
+mkdir -p ~/.pi/agent/extensions ~/.claude/skills
+ln -s ~/mydotfiles/home/.pi/agent/extensions/agent-settings.ts ~/.pi/agent/extensions/agent-settings.ts
+ln -s ~/mydotfiles/home/.claude/skills/autocommit ~/.claude/skills/autocommit
+ln -s ~/mydotfiles/home/.claude/skills/post-task-review ~/.claude/skills/post-task-review
+```
+
+In Pi, run `/reload`, then `/agent-settings`; changes save as you toggle them.
+In either agent, `/autocommit` and `/post-task-review` toggle the setting when
+used without arguments. Add `on`, `off`, or `status` to set or inspect it.
+Both agents edit the same local settings. Linking the skills does not install
+Pi's automatic commit or review instructions in Claude Code.
 
 ## Managing dotfiles
 

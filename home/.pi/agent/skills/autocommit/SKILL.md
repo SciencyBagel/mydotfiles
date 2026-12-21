@@ -10,12 +10,14 @@ description: >
 
 Autocommit is on unless `~/.local/state/agents/autocommit-off` exists. The
 setting lasts across sessions and applies to every repository on this machine.
-The commit rules themselves are in the global `AGENTS.md`.
+Pi's `/agent-settings` panel and Claude Code's `/autocommit` skill change the
+same setting. The commit rules themselves are in Pi's global `AGENTS.md`.
 
 - `off`: `mkdir -p ~/.local/state/agents && touch ~/.local/state/agents/autocommit-off`
 - `on`: `rm -f ~/.local/state/agents/autocommit-off`
 - `status`: check whether the file exists.
-- No argument: switch to the opposite setting.
+- Bare `/autocommit`: switch to the opposite setting.
 
-Reply with one line giving the new setting. Turning it on does not commit
-changes that are already waiting; offer to instead.
+Only change the setting on an explicit request. For an unrecognized argument,
+show the valid arguments without changing anything. Reply with the current
+setting. Turning it on does not commit changes that are already waiting.

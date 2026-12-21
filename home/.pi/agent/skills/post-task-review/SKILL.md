@@ -7,14 +7,19 @@ description: Toggle automatic post-task subagent reviews with /post-task-review,
 
 ## Toggle automatic reviews
 
-Automatic reviews are off unless `~/.local/state/agents/post-task-review-on` exists. The setting persists across sessions and repositories.
+Automatic reviews are off unless `~/.local/state/agents/post-task-review-on`
+exists. Pi's `/agent-settings` panel and Claude Code's `/post-task-review`
+skill share this setting across sessions and repositories.
 
 - `on`: `mkdir -p ~/.local/state/agents && touch ~/.local/state/agents/post-task-review-on`
 - `off`: `rm -f ~/.local/state/agents/post-task-review-on`
 - `status`: check whether the file exists.
 - Explicit toggle command with no argument: switch to the opposite setting.
 
-For toggle commands, reply with the current setting; don't start a review. When loaded for a task rather than a toggle command, check the setting without changing it.
+For toggle commands, reply with the current setting; don't start a review.
+For an unrecognized argument, show the valid arguments without changing anything.
+When loaded for a task rather than a toggle command, check the setting without
+changing it.
 
 ## Run a review
 
