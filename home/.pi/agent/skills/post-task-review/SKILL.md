@@ -1,11 +1,24 @@
 ---
 name: post-task-review
-description: Ask a fresh subagent to review the results of a substantial implementation task for correctness and worthwhile cleanup. Use before wrapping up substantial changes or whenever Jahir requests an independent review.
+description: Toggle automatic post-task subagent reviews with /post-task-review, on, off, or status. Load for explicit review requests or before wrapping up substantial changes to check whether automatic reviews are enabled.
 ---
 
 # Post-Task Review
 
-The agent responsible for the task delegates the review. If you are the delegated reviewer, review the changes yourself; do not delegate again.
+## Toggle automatic reviews
+
+Automatic reviews are off unless `~/.local/state/agents/post-task-review-on` exists. The setting persists across sessions and repositories.
+
+- `on`: `mkdir -p ~/.local/state/agents && touch ~/.local/state/agents/post-task-review-on`
+- `off`: `rm -f ~/.local/state/agents/post-task-review-on`
+- `status`: check whether the file exists.
+- Explicit toggle command with no argument: switch to the opposite setting.
+
+For toggle commands, reply with the current setting; don't start a review. When loaded for a task rather than a toggle command, check the setting without changing it.
+
+## Run a review
+
+Start a review only for an explicit request or for a substantial completed change when automatic reviews are enabled. The agent responsible for the task delegates the review. If you are the delegated reviewer, review the changes yourself; do not delegate again.
 
 - Once the implementation is ready, give a fresh subagent the task's requirements, the changed files or diff range, and any constraints. Ask for a read-only review, not another implementation pass.
 - Ask it to identify missed edge cases, logic that can be simplified, obsolete code or docs, and gaps in checks for important behavior. Request file locations and concrete consequences. Skip style nits and speculative refactors.

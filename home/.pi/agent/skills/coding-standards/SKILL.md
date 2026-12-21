@@ -58,8 +58,8 @@ description: "Apply Jahir's personal coding standards whenever writing, reviewin
 
 ## Testing
 
-- Run existing checks by default. Add a test only when it protects a core invariant of the main application, such as data integrity, concurrency correctness, or safe recovery after a consequential failure. Prefer one focused check through the application behavior that exposes the invariant.
-- Unless explicitly requested, skip new tests for helper tools, incidental log wording, trivial forwarding, stubs, and behavior already covered by a higher-level test.
+- Run existing checks by default. Add tests only for correctness or safety guarantees of the main application that should survive a redesign, such as data integrity or safe recovery after a consequential failure. Prefer one focused check through the behavior that exposes the invariant.
+- Don't lock in implementation details such as scheduling, call order, or performance optimizations unless they enforce such a guarantee. Skip tests for helper tools, incidental log wording, trivial forwarding, stubs, and behavior already covered by a higher-level test.
 
 ## Python
 
