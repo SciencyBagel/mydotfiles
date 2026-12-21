@@ -47,3 +47,24 @@ if they need to load before Oh My Zsh.
 Commit Neovim edits in its own repo, then commit the updated submodule pointer
 here. [`scripts/update-plugins.sh`](scripts/update-plugins.sh) updates only the
 Zsh plugin submodules; review their changes before committing.
+
+### Useful git submodule commands
+
+See what's checked out for the Neovim submodule:
+
+```sh
+git submodule status
+git diff HEAD --submodule=log -- home/.config/nvim
+```
+
+Restore pinned versions after pulling `mydotfiles`:
+
+```sh
+git submodule update --init --recursive
+```
+
+Fetch newer Neovim revision:
+
+```sh
+git submodule update --remote -- home/.config/nvim
+```
