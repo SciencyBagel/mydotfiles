@@ -1,6 +1,6 @@
 # Session Notes File
 
-Shared by the `note`, `question`, and `away` skills. Each session has one
+Shared by the `note`, `park`, and `away` skills. Each session has one
 Markdown file in `~/Notes/ai/`. It is kept outside the dotfiles because those
 are public, and notes may mention private or work details.
 
@@ -30,8 +30,8 @@ folder: <working directory>
 
 ## Questions
 
-- [ ] 1. <question> (<where it came up>)
-- [x] 2. <question>: <one-line answer>
+- [ ] 1. <idea or question> (<where it came up>)
+- [x] 2. <item>: <one-line resolution>
 
 ## Notes
 
