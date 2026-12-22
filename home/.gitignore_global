@@ -38,3 +38,6 @@ jahir-notes.md
 
 /.classpath
 /.factorypath
+
+# agent-written docs, kept local until moved into the repo
+.agent-docs/

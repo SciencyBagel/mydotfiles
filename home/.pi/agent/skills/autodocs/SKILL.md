@@ -1,23 +1,23 @@
 ---
 name: autodocs
 description: >
-  Turn automatic documentation upkeep by the agent on or off, or check the
-  current setting. Trigger on: "/autodocs", "/autodocs on", "/autodocs off",
-  "stop updating the docs", "start maintaining docs again", or "is autodocs on".
+  Show or set how much documentation the agent may write: strict, isolated,
+  fix, or full. Trigger on: "/autodocs", "/autodocs strict", "/autodocs fix",
+  "stop touching the docs", "what's the autodocs mode", or a request to change
+  how the agent handles documentation.
 ---
 
-# Toggle Autodocs
+# Set Autodocs
 
-Autodocs is off unless `~/.local/state/agents/autodocs-on` exists. The setting
-lasts across sessions and applies to every repository on this machine. Pi's
-`/agent-settings` panel and Claude Code's `/autodocs` skill change the same
-setting. The documentation rules themselves are in Pi's global `AGENTS.md`.
+The mode is the word in `~/.local/state/agents/autodocs`; it is `fix` when the
+file is missing. The setting lasts across sessions and applies to every
+repository on this machine. Pi's `/agent-settings` panel and Claude Code's
+`/autodocs` skill change the same setting. What each mode allows is defined in
+Pi's global `AGENTS.md`.
 
-- `on`: `mkdir -p ~/.local/state/agents && touch ~/.local/state/agents/autodocs-on`
-- `off`: `rm -f ~/.local/state/agents/autodocs-on`
-- `status`: check whether the file exists.
-- Bare `/autodocs`: switch to the opposite setting.
+- `strict`, `isolated`, `fix`, or `full`: `mkdir -p ~/.local/state/agents && echo <mode> > ~/.local/state/agents/autodocs`
+- Bare `/autodocs` or `status`: report the current mode without changing it.
 
 Only change the setting on an explicit request. For an unrecognized argument,
 show the valid arguments without changing anything. Reply with the current
-setting. Turning it on does not update docs that are already stale.
+mode. Changing the mode does not go back and update or remove existing docs.
