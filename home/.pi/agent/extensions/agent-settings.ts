@@ -14,6 +14,13 @@ const settings = [
 		markedValue: "off",
 	},
 	{
+		id: "autodocs",
+		label: "Autodocs",
+		description: "Create and update project docs such as READMEs while working.",
+		marker: "autodocs-on",
+		markedValue: "on",
+	},
+	{
 		id: "post-task-review",
 		label: "Post-task review",
 		description: "Ask a subagent to review substantial changes before wrapping up.",
@@ -54,10 +61,10 @@ function writeValue(setting: Setting, value: Value): void {
 /** Register the settings panel and direct commands for each toggle. */
 export default function agentSettings(pi: ExtensionAPI) {
 	pi.registerCommand("agent-settings", {
-		description: "Configure autocommit and post-task review",
+		description: "Configure autocommit, autodocs, and post-task review",
 		handler: async (_args, ctx) => {
 			if (ctx.mode !== "tui") {
-				ctx.ui.notify("Use /autocommit or /post-task-review outside the TUI.", "error");
+				ctx.ui.notify("Use /autocommit, /autodocs, or /post-task-review outside the TUI.", "error");
 				return;
 			}
 
