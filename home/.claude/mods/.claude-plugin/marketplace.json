@@ -1,0 +1,8 @@
+{
+  "name": "mydotfiles",
+  "owner": { "name": "Jahir" },
+  "plugins": [
+    { "name": "agent-settings", "source": "./agent-settings" },
+    { "name": "park", "source": "./park" }
+  ]
+}

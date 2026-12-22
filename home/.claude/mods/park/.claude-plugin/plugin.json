@@ -1,0 +1,8 @@
+{
+  "name": "park",
+  "version": "0.1.0",
+  "description": "Save private bookmarks with /park and browse them in a pane, sharing files with Pi's park extension",
+  "author": {
+    "name": "Jahir"
+  }
+}

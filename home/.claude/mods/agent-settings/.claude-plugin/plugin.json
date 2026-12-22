@@ -1,0 +1,8 @@
+{
+  "name": "agent-settings",
+  "version": "0.1.0",
+  "description": "Claude Code commands and a panel for the shared autocommit, autodocs, and post-task review settings",
+  "author": {
+    "name": "Jahir"
+  }
+}
