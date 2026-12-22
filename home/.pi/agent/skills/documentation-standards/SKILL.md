@@ -12,5 +12,5 @@ description: >
 
 - Keep all documentation concise, easy for people to read, and easy to maintain. Give readers what they need to understand, use, or maintain the project. Link to code or configuration for details likely to change instead of duplicating them.
 - When creating or materially updating substantial Markdown files, include and maintain a table of contents near the top.
-- Create and maintain `AI-README.md` for README-style documentation you author, in the directory where a `README.md` would go. Leave `README.md` for me to create and maintain, except for obvious corrections or information too useful to omit.
+- When autodocs allows documentation work (see the global `AGENTS.md`), create and maintain `AI-README.md` for README-style documentation you author, in the directory where a `README.md` would go. Leave `README.md` for me to create and maintain, except for obvious corrections or information too useful to omit.
 - The readme should primarily have simple overview, usage, installation, table of contents, key features.
