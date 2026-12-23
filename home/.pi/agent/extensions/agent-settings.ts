@@ -1,4 +1,4 @@
-/** Pi controls for the same state files used by the portable agent skills. */
+/** Pi controls for the state files Claude Code's agent-settings mod also changes. */
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";

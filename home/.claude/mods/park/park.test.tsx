@@ -1,6 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-// Bookmarks are shared with Pi's extensions/park.ts and the park skill's save.sh,
+// Bookmarks are shared with Pi's extensions/park.ts,
 // so these pin the on-disk format both directions. The file system is mocked.
 const DIRECTORY = '/data/pi/park'
 

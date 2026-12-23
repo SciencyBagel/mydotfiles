@@ -1,27 +1,13 @@
 ---
-name: post-task-review
-description: Toggle automatic post-task subagent reviews with /post-task-review, on, off, or status. Load for explicit review requests or before wrapping up substantial changes to check whether automatic reviews are enabled.
+name: task-review
+description: Run a subagent review of completed work. Load for explicit review requests or before wrapping up substantial changes to check whether automatic reviews are enabled.
 ---
 
-# Post-Task Review
-
-## Toggle automatic reviews
+# Task Review
 
 Automatic reviews are off unless `~/.local/state/agents/post-task-review-on`
-exists. Pi's `/agent-settings` panel and Claude Code's `/post-task-review`
-skill share this setting across sessions and repositories.
-
-- `on`: `mkdir -p ~/.local/state/agents && touch ~/.local/state/agents/post-task-review-on`
-- `off`: `rm -f ~/.local/state/agents/post-task-review-on`
-- `status`: check whether the file exists.
-- Explicit toggle command with no argument: switch to the opposite setting.
-
-For toggle commands, reply with the current setting; don't start a review.
-For an unrecognized argument, show the valid arguments without changing anything.
-When loaded for a task rather than a toggle command, check the setting without
-changing it.
-
-## Run a review
+exists. The `/post-task-review` command and the `/agent-settings` panel change
+it, in Pi and in Claude Code; check it here without changing it.
 
 Start a review only for an explicit request or for a substantial completed change when automatic reviews are enabled. The agent responsible for the task delegates the review. If you are the delegated reviewer, review the changes yourself; do not delegate again.
 

@@ -1,7 +1,6 @@
 /**
- * Claude Code's side of Pi's extensions/agent-settings.ts. Both, and the portable
- * autocommit, autodocs and post-task-review skills, change the same state files,
- * so keep the file format and replies in step with them.
+ * Claude Code's side of Pi's extensions/agent-settings.ts. Both change the same
+ * state files, so keep the file format and replies in step with it.
  */
 import type { CommandRunResult, EngineInterface, Register } from 'claude-code'
 
@@ -145,11 +144,6 @@ async function choose($: EngineInterface, row: { id: string; label: string }, va
   $.ui.invalidate('ui.render')
 }
 
-/** Note a refused command registration in the debug log; the command still runs through its hook. */
-function logRefusal($: EngineInterface): (error: unknown) => void {
-  return error => $.ui.log(`${error}`, { to: 'debug' })
-}
-
 /** Register the settings panel and direct commands for each setting. */
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
@@ -157,25 +151,21 @@ export const register: Register = on => {
       name: 'agent-settings',
       description: 'Configure autocommit, autodocs, and post-task review',
     })
-    // A skill of the same name keeps the name in the menu and refuses these registrations,
-    // but typing the command still reaches the command.run hooks below, which answer for it.
-    await $.command
-      .register({ name: 'autocommit', description: toggleDescription(autocommit), argumentHint: '[on|off|status]' })
-      .catch(logRefusal($))
-    await $.command
-      .register({
-        name: 'post-task-review',
-        description: toggleDescription(postTaskReview),
-        argumentHint: '[on|off|status]',
-      })
-      .catch(logRefusal($))
-    await $.command
-      .register({
-        name: 'autodocs',
-        description: `Show autodocs or set it to ${autodocsModes.join(', ')}`,
-        argumentHint: `[${autodocsModes.join('|')}|status]`,
-      })
-      .catch(logRefusal($))
+    await $.command.register({
+      name: 'autocommit',
+      description: toggleDescription(autocommit),
+      argumentHint: '[on|off|status]',
+    })
+    await $.command.register({
+      name: 'post-task-review',
+      description: toggleDescription(postTaskReview),
+      argumentHint: '[on|off|status]',
+    })
+    await $.command.register({
+      name: 'autodocs',
+      description: `Show autodocs or set it to ${autodocsModes.join(', ')}`,
+      argumentHint: `[${autodocsModes.join('|')}|status]`,
+    })
 
     return next(e)
   })

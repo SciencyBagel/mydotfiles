@@ -161,15 +161,11 @@ async function finish($: EngineInterface, action: () => Promise<void>): Promise<
 /** Register /park for literal capture, browsing, and resolved history. */
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    // The park skill keeps the name in the menu and refuses this registration, but typing
-    // /park still reaches the command.run hook below, which answers for it.
-    await $.command
-      .register({
-        name: 'park',
-        description: 'Save a bookmark, browse parked bookmarks, or view --history',
-        argumentHint: '[text | --history]',
-      })
-      .catch((error: unknown) => $.ui.log(`${error}`, { to: 'debug' }))
+    await $.command.register({
+      name: 'park',
+      description: 'Save a bookmark, browse parked bookmarks, or view --history',
+      argumentHint: '[text | --history]',
+    })
     return next(e)
   })
 

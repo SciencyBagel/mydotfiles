@@ -32,20 +32,23 @@ shared `.gitconfig`, keep your `[user]` name and email in `~/.gitconfig_local`.
 
 ## Agent settings
 
-Link the Pi extension and the two Claude Code skills you want to use. `mkdir -p`
-creates missing parent directories; `ln -s` creates a symbolic link.
+Link the Pi extension and the `task-review` skill, and install the matching
+Claude Code mod. `mkdir -p` creates missing parent directories; `ln -s` creates
+a symbolic link; `claude plugin marketplace add` registers the repo's mods
+folder as a plugin source, and `claude plugin install` turns the mod on.
 
 ```sh
 mkdir -p ~/.pi/agent/extensions ~/.claude/skills
 ln -s ~/mydotfiles/home/.pi/agent/extensions/agent-settings.ts ~/.pi/agent/extensions/agent-settings.ts
-ln -s ~/mydotfiles/home/.claude/skills/autocommit ~/.claude/skills/autocommit
-ln -s ~/mydotfiles/home/.claude/skills/post-task-review ~/.claude/skills/post-task-review
+ln -s ~/mydotfiles/home/.claude/skills/task-review ~/.claude/skills/task-review
+claude plugin marketplace add ~/mydotfiles/home/.claude/mods
+claude plugin install agent-settings@mydotfiles
 ```
 
 In Pi, run `/reload`, then `/agent-settings`; changes save as you toggle them.
 In either agent, `/autocommit` and `/post-task-review` toggle the setting when
 used without arguments. Add `on`, `off`, or `status` to set or inspect it.
-Both agents edit the same local settings. Linking the skills does not install
+Both agents edit the same local settings. Linking the skill does not install
 Pi's automatic commit or review instructions in Claude Code.
 
 ## Parked bookmarks
