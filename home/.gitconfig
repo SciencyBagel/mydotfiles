@@ -14,6 +14,13 @@
   prev = "!git checkout HEAD^"
   next = "!git checkout $(git rev-list --reverse HEAD..main | head -1)"
 
+  # Check out a ref in a throwaway worktree and print its path.
+  peek = "!f() { d=$(mktemp -d) && git worktree add --quiet \"$d\" \"$1\" && echo \"$d\"; }; f"
+  # List tags whose commit is on no local or remote branch.
+  stale-tags = "!for t in $(git tag); do if [ -z \"$(git branch -a --contains \"$t\")\" ]; then echo \"$t\"; fi; done"
+  # Make local tags match the remote; also deletes unpushed tags.
+  sync-tags = fetch --prune --prune-tags
+
 [core]
   excludesfile = ~/.gitignore_global
 
