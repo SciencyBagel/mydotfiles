@@ -25,6 +25,6 @@ most recently stated in the conversation. Ask only if it is unclear which one.
    instead of adding a second. If it conflicts with one, say so and ask which wins.
 3. **Write it short**, as an instruction, in the style of the rules around it.
    Include the reason when it isn't obvious.
-4. **Commit** only that change, following the Git rules in `AGENTS.md`, and push it only when the autocommit mode is `push`.
+4. **Commit** only that change, following the Git rules in `AGENTS.md`.
 5. **Reply in a line or two**: where it went, the wording, and the commit.
    Then apply it for the rest of the session.
