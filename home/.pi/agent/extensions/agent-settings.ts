@@ -7,13 +7,6 @@ import { SettingsList } from "@earendil-works/pi-tui";
 
 const settings = [
 	{
-		id: "autocommit",
-		label: "Autocommit",
-		description: "Commit finished, checked work. Does not commit anything now.",
-		marker: "autocommit-off",
-		markedValue: "off",
-	},
-	{
 		id: "post-task-review",
 		label: "Post-task review",
 		description: "Ask a subagent to review substantial changes before wrapping up.",
@@ -26,15 +19,34 @@ type Setting = (typeof settings)[number];
 type Value = "on" | "off";
 const stateDir = join(homedir(), ".local", "state", "agents");
 
-// Autodocs has modes rather than on/off, so it is stored as a word in a file
-// instead of a marker. AGENTS.md defines what each mode allows.
-const autodocsModes = ["strict", "isolated", "fix", "full"] as const;
-type AutodocsMode = (typeof autodocsModes)[number];
-const defaultAutodocsMode: AutodocsMode = "fix";
-const autodocsFile = join(stateDir, "autodocs");
-const autodocsLabel = "Autodocs";
-const autodocsDescription =
-	"strict: no doc changes. isolated: own docs in .agent-docs/. fix: also correct wrong docs. full: no limits.";
+/**
+ * A setting with modes rather than on/off, stored as one word in a file named
+ * after its id instead of a marker. AGENTS.md defines what each mode allows.
+ */
+interface ModeSetting {
+	id: string;
+	label: string;
+	description: string;
+	modes: readonly string[];
+	defaultMode: string;
+}
+
+const autocommit: ModeSetting = {
+	id: "autocommit",
+	label: "Autocommit",
+	description: "off: never commit. commit: commit finished, checked work. push: also push it. Commits nothing now.",
+	modes: ["off", "commit", "push"],
+	defaultMode: "commit",
+};
+const autodocs: ModeSetting = {
+	id: "autodocs",
+	label: "Autodocs",
+	description:
+		"strict: no doc changes. isolated: own docs in .agent-docs/. fix: also correct wrong docs. full: no limits.",
+	modes: ["strict", "isolated", "fix", "full"],
+	defaultMode: "fix",
+};
+const modeSettings = [autocommit, autodocs] as const;
 
 /** Return the opposite state for a toggle. */
 function opposite(value: Value): Value {
@@ -61,21 +73,17 @@ function writeValue(setting: Setting, value: Value): void {
 	}
 }
 
-/** Return whether a string names an autodocs mode. */
-function isAutodocsMode(value: string): value is AutodocsMode {
-	return (autodocsModes as readonly string[]).includes(value);
+/** Read the saved mode, or the default when none is saved. Unknown text is returned as-is so it shows up. */
+function readMode(setting: ModeSetting): string {
+	const file = join(stateDir, setting.id);
+	if (!existsSync(file)) return setting.defaultMode;
+	return readFileSync(file, "utf8").trim();
 }
 
-/** Read the saved autodocs mode, or the default when none is saved. Unknown text is returned as-is so it shows up. */
-function readAutodocsMode(): string {
-	if (!existsSync(autodocsFile)) return defaultAutodocsMode;
-	return readFileSync(autodocsFile, "utf8").trim();
-}
-
-/** Save an autodocs mode. */
-function writeAutodocsMode(mode: AutodocsMode): void {
+/** Save a mode. */
+function writeMode(setting: ModeSetting, mode: string): void {
 	mkdirSync(stateDir, { recursive: true });
-	writeFileSync(autodocsFile, `${mode}\n`);
+	writeFileSync(join(stateDir, setting.id), `${mode}\n`);
 }
 
 /** Register the settings panel and direct commands for each toggle. */
@@ -88,7 +96,15 @@ export default function agentSettings(pi: ExtensionAPI) {
 				return;
 			}
 
+			const modeItem = (setting: ModeSetting) => ({
+				id: setting.id,
+				label: setting.label,
+				description: setting.description,
+				currentValue: readMode(setting),
+				values: [...setting.modes],
+			});
 			const items = [
+				modeItem(autocommit),
 				...settings.map((setting) => ({
 					id: setting.id,
 					label: setting.label,
@@ -96,13 +112,7 @@ export default function agentSettings(pi: ExtensionAPI) {
 					currentValue: readValue(setting),
 					values: ["on", "off"],
 				})),
-				{
-					id: "autodocs",
-					label: autodocsLabel,
-					description: autodocsDescription,
-					currentValue: readAutodocsMode(),
-					values: [...autodocsModes],
-				},
+				modeItem(autodocs),
 			];
 			const error = await ctx.ui.custom<string | undefined>((_tui, _theme, _keys, done) =>
 				new SettingsList(
@@ -110,12 +120,13 @@ export default function agentSettings(pi: ExtensionAPI) {
 					items.length,
 					getSettingsListTheme(),
 					(id, value) => {
-						if (id === "autodocs") {
-							if (!isAutodocsMode(value)) return;
+						const modeSetting = modeSettings.find((item) => item.id === id);
+						if (modeSetting) {
+							if (!modeSetting.modes.includes(value)) return;
 							try {
-								writeAutodocsMode(value);
+								writeMode(modeSetting, value);
 							} catch (error) {
-								done(`Could not set ${autodocsLabel}: ${error}`);
+								done(`Could not set ${modeSetting.label}: ${error}`);
 							}
 							return;
 						}
@@ -155,17 +166,19 @@ export default function agentSettings(pi: ExtensionAPI) {
 		});
 	}
 
-	pi.registerCommand("autodocs", {
-		description: `Show autodocs or set it to ${autodocsModes.join(", ")}`,
-		handler: async (args, ctx) => {
-			const action = args.trim();
-			if (isAutodocsMode(action)) {
-				writeAutodocsMode(action);
-			} else if (action !== "" && action !== "status") {
-				ctx.ui.notify(`Usage: /autodocs [${autodocsModes.join("|")}|status]`, "error");
-				return;
-			}
-			ctx.ui.notify(`${autodocsLabel}: ${readAutodocsMode()}`, "info");
-		},
-	});
+	for (const setting of modeSettings) {
+		pi.registerCommand(setting.id, {
+			description: `Show ${setting.label.toLowerCase()} or set it to ${setting.modes.join(", ")}`,
+			handler: async (args, ctx) => {
+				const action = args.trim();
+				if (setting.modes.includes(action)) {
+					writeMode(setting, action);
+				} else if (action !== "" && action !== "status") {
+					ctx.ui.notify(`Usage: /${setting.id} [${setting.modes.join("|")}|status]`, "error");
+					return;
+				}
+				ctx.ui.notify(`${setting.label}: ${readMode(setting)}`, "info");
+			},
+		});
+	}
 }

@@ -19,23 +19,29 @@ function useFiles(on: On, files: Map<string, string>): void {
   })
 }
 
-test('autocommit and post-task review toggle their markers', async ($, on) => {
+test('post-task review toggles its marker', async ($, on) => {
   const files = new Map<string, string>()
   useFiles(on, files)
 
-  expect((await $.command.run({ command: 'autocommit', args: 'status' })).text).toBe('Autocommit: on')
-  expect((await $.command.run({ command: 'autocommit', args: '' })).text).toBe('Autocommit: off')
-  expect(files.has(`${STATE}/autocommit-off`)).toBe(true)
-  expect((await $.command.run({ command: 'autocommit', args: 'on' })).text).toBe('Autocommit: on')
-  expect(files.has(`${STATE}/autocommit-off`)).toBe(false)
-
-  expect((await $.command.run({ command: 'post-task-review', args: 'on' })).text).toBe('Post-task review: on')
+  expect((await $.command.run({ command: 'post-task-review', args: 'status' })).text).toBe('Post-task review: off')
+  expect((await $.command.run({ command: 'post-task-review', args: '' })).text).toBe('Post-task review: on')
   expect(files.has(`${STATE}/post-task-review-on`)).toBe(true)
+  expect((await $.command.run({ command: 'post-task-review', args: 'off' })).text).toBe('Post-task review: off')
+  expect(files.has(`${STATE}/post-task-review-on`)).toBe(false)
+})
 
-  expect((await $.command.run({ command: 'autocommit', args: 'maybe' })).text).toBe(
-    'Usage: /autocommit [on|off|status]',
+test('autocommit reads and writes one word', async ($, on) => {
+  const files = new Map<string, string>()
+  useFiles(on, files)
+
+  expect((await $.command.run({ command: 'autocommit', args: '' })).text).toBe('Autocommit: commit')
+  expect((await $.command.run({ command: 'autocommit', args: 'push' })).text).toBe('Autocommit: push')
+  expect(files.get(`${STATE}/autocommit`)).toBe('push\n')
+
+  expect((await $.command.run({ command: 'autocommit', args: 'on' })).text).toBe(
+    'Usage: /autocommit [off|commit|push|status]',
   )
-  expect(files.has(`${STATE}/autocommit-off`)).toBe(false)
+  expect(files.get(`${STATE}/autocommit`)).toBe('push\n')
 })
 
 test('autodocs reads and writes one word', async ($, on) => {

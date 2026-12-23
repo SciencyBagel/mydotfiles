@@ -4,13 +4,6 @@
  */
 import type { CommandRunResult, EngineInterface, Register } from 'claude-code'
 
-const autocommit = {
-  id: 'autocommit',
-  label: 'Autocommit',
-  description: 'Commit finished, checked work. Does not commit anything now.',
-  marker: 'autocommit-off',
-  markedValue: 'off',
-} as const
 const postTaskReview = {
   id: 'post-task-review',
   label: 'Post-task review',
@@ -18,20 +11,40 @@ const postTaskReview = {
   marker: 'post-task-review-on',
   markedValue: 'on',
 } as const
-const settings = [autocommit, postTaskReview] as const
+const settings = [postTaskReview] as const
 
 type Setting = (typeof settings)[number]
 type Value = 'on' | 'off'
 const values: readonly Value[] = ['on', 'off']
 
-// Autodocs has modes rather than on/off, so it is stored as a word in a file
-// instead of a marker. AGENTS.md defines what each mode allows.
-const autodocsModes = ['strict', 'isolated', 'fix', 'full'] as const
-type AutodocsMode = (typeof autodocsModes)[number]
-const defaultAutodocsMode: AutodocsMode = 'fix'
-const autodocsLabel = 'Autodocs'
-const autodocsDescription =
-  'strict: no doc changes. isolated: own docs in .agent-docs/. fix: also correct wrong docs. full: no limits.'
+/**
+ * A setting with modes rather than on/off, stored as one word in a file named
+ * after its id instead of a marker. AGENTS.md defines what each mode allows.
+ */
+interface ModeSetting {
+  id: string
+  label: string
+  description: string
+  modes: readonly string[]
+  defaultMode: string
+}
+
+const autocommit: ModeSetting = {
+  id: 'autocommit',
+  label: 'Autocommit',
+  description: 'off: never commit. commit: commit finished, checked work. push: also push it. Commits nothing now.',
+  modes: ['off', 'commit', 'push'],
+  defaultMode: 'commit',
+}
+const autodocs: ModeSetting = {
+  id: 'autodocs',
+  label: 'Autodocs',
+  description:
+    'strict: no doc changes. isolated: own docs in .agent-docs/. fix: also correct wrong docs. full: no limits.',
+  modes: ['strict', 'isolated', 'fix', 'full'],
+  defaultMode: 'fix',
+}
+const modeSettings = [autocommit, autodocs] as const
 
 const PANE = 'agent-settings'
 
@@ -67,21 +80,16 @@ async function writeValue($: EngineInterface, setting: Setting, value: Value): P
   }
 }
 
-/** Return whether a string names an autodocs mode. */
-function isAutodocsMode(value: string): value is AutodocsMode {
-  return (autodocsModes as readonly string[]).includes(value)
-}
-
-/** Read the saved autodocs mode, or the default when none is saved. Unknown text is returned as-is so it shows up. */
-async function readAutodocsMode($: EngineInterface): Promise<string> {
-  const file = `${await stateDirectory($)}/autodocs`
-  if (!(await $.fs.exists(file))) return defaultAutodocsMode
+/** Read the saved mode, or the default when none is saved. Unknown text is returned as-is so it shows up. */
+async function readMode($: EngineInterface, setting: ModeSetting): Promise<string> {
+  const file = `${await stateDirectory($)}/${setting.id}`
+  if (!(await $.fs.exists(file))) return setting.defaultMode
   return (await $.fs.read(file)).trim()
 }
 
-/** Save an autodocs mode. */
-async function writeAutodocsMode($: EngineInterface, mode: AutodocsMode): Promise<void> {
-  await $.fs.write(`${await stateDirectory($)}/autodocs`, `${mode}\n`)
+/** Save a mode. */
+async function writeMode($: EngineInterface, setting: ModeSetting, mode: string): Promise<void> {
+  await $.fs.write(`${await stateDirectory($)}/${setting.id}`, `${mode}\n`)
 }
 
 /** Describe a toggle's command for the typeahead. */
@@ -107,25 +115,31 @@ async function runToggle($: EngineInterface, setting: Setting, args: string): Pr
   }
 }
 
-/** Set or show the autodocs mode, as `/autodocs [mode|status]` asks. */
-async function runAutodocs($: EngineInterface, args: string): Promise<CommandRunResult> {
+/** Describe a mode setting's command for the typeahead. */
+function modeDescription(setting: ModeSetting): string {
+  return `Show ${setting.label.toLowerCase()} or set it to ${setting.modes.join(', ')}`
+}
+
+/** Set or show a mode, as `/<setting> [mode|status]` asks. */
+async function runMode($: EngineInterface, setting: ModeSetting, args: string): Promise<CommandRunResult> {
   const action = args.trim()
   try {
-    if (isAutodocsMode(action)) {
-      await writeAutodocsMode($, action)
+    if (setting.modes.includes(action)) {
+      await writeMode($, setting, action)
     } else if (action !== '' && action !== 'status') {
-      return { text: `Usage: /autodocs [${autodocsModes.join('|')}|status]` }
+      return { text: `Usage: /${setting.id} [${setting.modes.join('|')}|status]` }
     }
-    return { text: `${autodocsLabel}: ${await readAutodocsMode($)}` }
+    return { text: `${setting.label}: ${await readMode($, setting)}` }
   } catch (error) {
-    return { text: `Could not set ${autodocsLabel}: ${error}` }
+    return { text: `Could not set ${setting.label}: ${error}` }
   }
 }
 
 /** Save a value chosen in the panel. */
 async function saveChoice($: EngineInterface, id: string, value: string): Promise<void> {
-  if (id === 'autodocs') {
-    if (isAutodocsMode(value)) await writeAutodocsMode($, value)
+  const modeSetting = modeSettings.find(item => item.id === id)
+  if (modeSetting) {
+    if (modeSetting.modes.includes(value)) await writeMode($, modeSetting, value)
     return
   }
   const setting = settings.find(item => item.id === id)
@@ -152,20 +166,17 @@ export const register: Register = on => {
       description: 'Configure autocommit, autodocs, and post-task review',
     })
     await $.command.register({
-      name: 'autocommit',
-      description: toggleDescription(autocommit),
-      argumentHint: '[on|off|status]',
-    })
-    await $.command.register({
       name: 'post-task-review',
       description: toggleDescription(postTaskReview),
       argumentHint: '[on|off|status]',
     })
-    await $.command.register({
-      name: 'autodocs',
-      description: `Show autodocs or set it to ${autodocsModes.join(', ')}`,
-      argumentHint: `[${autodocsModes.join('|')}|status]`,
-    })
+    for (const setting of modeSettings) {
+      await $.command.register({
+        name: setting.id,
+        description: modeDescription(setting),
+        argumentHint: `[${setting.modes.join('|')}|status]`,
+      })
+    }
 
     return next(e)
   })
@@ -180,31 +191,31 @@ export const register: Register = on => {
     return {}
   })
 
-  on('command.run', { command: 'autocommit' }, ($, e) => runToggle($, autocommit, e.args))
   on('command.run', { command: 'post-task-review' }, ($, e) => runToggle($, postTaskReview, e.args))
-
-  on('command.run', { command: 'autodocs' }, ($, e) => runAutodocs($, e.args))
+  for (const setting of modeSettings) {
+    on('command.run', { command: setting.id }, ($, e) => runMode($, setting, e.args))
+  }
 
   // Every draw reads the files again, so changes made elsewhere show up on the next press or reopen.
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Button, Text } = $.ui.resolve(e)
+    const modeRow = async (setting: ModeSetting) => ({
+      id: setting.id,
+      label: setting.label,
+      description: setting.description,
+      currentValue: await readMode($, setting),
+      values: setting.modes,
+    })
     const rows = [
-      ...(await Promise.all(
-        settings.map(async setting => ({
-          id: setting.id,
-          label: setting.label,
-          description: setting.description,
-          currentValue: await readValue($, setting),
-          values,
-        })),
-      )),
+      await modeRow(autocommit),
       {
-        id: 'autodocs',
-        label: autodocsLabel,
-        description: autodocsDescription,
-        currentValue: await readAutodocsMode($),
-        values: autodocsModes,
+        id: postTaskReview.id,
+        label: postTaskReview.label,
+        description: postTaskReview.description,
+        currentValue: await readValue($, postTaskReview),
+        values,
       },
+      await modeRow(autodocs),
     ]
 
     return (

@@ -46,8 +46,9 @@ claude plugin install agent-settings@mydotfiles
 ```
 
 In Pi, run `/reload`, then `/agent-settings`; changes save as you toggle them.
-In either agent, `/autocommit` and `/post-task-review` toggle the setting when
-used without arguments. Add `on`, `off`, or `status` to set or inspect it.
+In either agent, `/post-task-review` toggles the setting when used without
+arguments; add `on`, `off`, or `status` to set or inspect it. `/autocommit` and
+`/autodocs` show their mode; add a mode to set it, such as `/autocommit push`.
 Both agents edit the same local settings. Linking the skill does not install
 Pi's automatic commit or review instructions in Claude Code.
 
