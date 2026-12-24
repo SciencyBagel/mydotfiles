@@ -15,7 +15,10 @@
   next = "!git checkout $(git rev-list --reverse HEAD..main | head -1)"
 
   # List tags whose commit is on no local or remote branch.
-  stale-tags = "!for t in $(git tag); do if [ -z \"$(git branch -a --contains \"$t\")\" ]; then echo \"$t\"; fi; done"
+  stale-tags = "!git tag $(git for-each-ref --format='--no-merged=%(refname)' refs/heads refs/remotes)"
+  # List local tags that origin doesn't have, which sync-tags would delete.
+  # ls-remote runs first so a network failure stops here instead of listing every tag.
+  unpushed-tags = "!r=$(git ls-remote --tags --refs origin) || exit; printf '%s\\n' \"$r\" | awk -F refs/tags/ '{ remote[$2] } END { while ((\"git tag\" | getline t) > 0) if (!(t in remote)) print t }'"
   # Make local tags match the remote; also deletes unpushed tags.
   sync-tags = fetch --prune --prune-tags
 
